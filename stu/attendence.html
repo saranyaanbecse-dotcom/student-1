@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendence</title>
+     <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+ <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    background:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.05);
+}
+
+.logo{
+    font-size:22px;
+    font-weight:600;
+    color:#1e293b;
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+    align-items:center;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#334155;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#1d4ed8;
+}
+  .login-btn {
+            padding: 8px 20px;
+            background: #1e3a8a;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #1d4ed8;
+        }
+       
+
+/* ================= HEADER ================= */
+
+h1{
+    font-size:32px;
+    font-weight:600;
+    color:#0f172a;
+    margin-bottom:40px;
+    margin-left: 50px;
+}
+
+/* ================= FORM ================= */
+
+.form-group{
+    margin-bottom:35px;
+    margin-left: 50px;
+}
+
+label{
+    display:block;
+    margin-bottom:10px;
+    font-weight:500;
+    color:#1e293b;
+}
+
+select, input[type="date"]{
+    width:100%;
+    padding:14px 18px;
+    border-radius:10px;
+    border:1px solid #94a3b8;
+    background:#e2e8f0;
+    font-size:15px;
+    outline:none;
+    box-shadow:0 3px 8px rgba(0,0,0,0.08);
+}
+
+select:focus, input[type="date"]:focus{
+    border-color:#2563eb;
+    background:white;
+}
+
+/* ================= TABLE ================= */
+
+.table-container{
+    margin-top:40px;
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    border:1px solid #cbd5e1;
+    margin-left: 50px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+thead{
+    background:#e2e8f0;
+}
+
+th{
+    text-align:left;
+    padding:18px 25px;
+    font-weight:600;
+    color:#1e293b;
+}
+
+td{
+    padding:22px 25px;
+    border-top:1px solid #e5e7eb;
+    color:#334155;
+}
+
+tbody tr:hover{
+    background:#f8fafc;
+}
+
+.roll{
+    color:#2563eb;
+    font-weight:500;
+}
+
+/* Checkbox Styling */
+input[type="checkbox"]{
+    width:18px;
+    height:18px;
+    cursor:pointer;
+}
+
+.save-btn{
+    margin-top:25px;
+    background:#2563eb;
+    color:white;
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    font-weight:500;
+    cursor:pointer;
+    transition:0.3s;
+    margin-left: 1100px;
+}
+
+.save-btn:hover{
+    background:#1d4ed8;
+}
+
+/* Footer */
+.footer {
+    background-color: #4D7399;
+    padding: 50px 20px;
+    text-align: center;
+    color: #ffffff;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.social-icons a {
+    color: #ffffff;
+    font-size: 18px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    transform: scale(1.2);
+}
+
+.footer p {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .footer-links {
+        gap: 20px;
+    }
+}
+        </style>
+
+</head>
+<body>
+     <!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">EduLink</div>
+    <div class="nav-links">
+        <a href="admindash.html">Dashboard</a>
+        <a href="teachers.html">Teachers</a>
+        <a href="students.html">Students</a>
+        <a href="attendence.html">Attendance</a>
+        <a href="exams.html">Exams & Result</a>
+        <a href="fees.html">Fees</a>
+        <a href="settings.html">Settings</a>
+        <a href="login.html"><button class="login-btn">Login</button></a>
+    </div>
+</div><br><br><br>
+<h1>Attendance Management</h1>
+
+<!-- CLASS SELECT -->
+<div class="form-group">
+    <label>Class</label>
+    <select>
+        <option>Select Class</option>
+        <option>Grade 9</option>
+        <option>Grade 10</option>
+        <option>Grade 11</option>
+        <option>Grade 12</option>
+    </select>
+</div>
+
+<!-- DATE SELECT -->
+<div class="form-group">
+    <label>Date</label>
+    <input type="date">
+</div>
+
+<!-- ATTENDANCE TABLE -->
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Roll Number</th>
+                <th>Attendance</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>Liam Harper</td>
+                <td class="roll">101</td>
+                <td><input type="checkbox"></td>
+            </tr>
+
+            <tr>
+                <td>Olivia Bennett</td>
+                <td class="roll">102</td>
+                <td><input type="checkbox"></td>
+            </tr>
+
+            <tr>
+                <td>Noah Mitchell</td>
+                <td class="roll">103</td>
+                <td><input type="checkbox"></td>
+            </tr>
+
+            <tr>
+                <td>Emma Carter</td>
+                <td class="roll">104</td>
+                <td><input type="checkbox"></td>
+            </tr>
+
+            <tr>
+                <td>Jackson Reed</td>
+                <td class="roll">105</td>
+                <td><input type="checkbox"></td>
+            </tr>
+
+            <tr>
+                <td>Ava Morgan</td>
+                <td class="roll">106</td>
+                <td><input type="checkbox"></td>
+            </tr>
+
+            <tr>
+                <td>Aiden Foster</td>
+                <td class="roll">107</td>
+                <td><input type="checkbox"></td>
+            </tr>
+
+            <tr>
+                <td>Chole parker</td>
+                <td class="roll">108</td>
+                <td><input type="checkbox"></td>
+            </tr>
+
+            <tr>
+                <td>Lucus Wright</td>
+                <td class="roll">109</td>
+                <td><input type="checkbox"></td>
+            </tr>
+            <tr>
+                <td>Sophia Evans</td>
+                <td class="roll">110</td>
+                <td><input type="checkbox"></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<button class="save-btn">Save Attendance</button><br><br><br>
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-links">
+            <a href="#">About Us</a>
+            <a href="#">Contact</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+        </div>
+
+        <div class="social-icons">
+          <i class="bi bi-twitter"></i>
+        <i class="bi bi-facebook"></i>
+           <i class="bi bi-instagram"></i>
+        </div>
+
+        <p class="copyright">
+            ©2024 EduLink. All rights reserved.
+        </p>
+
+    </div>
+</footer>
+</body>
+</html>

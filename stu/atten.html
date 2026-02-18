@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>attendence</title>
+     <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+ <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+/* Navbar Styling */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background: white;
+    border-bottom: 1px solid #ddd;
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #555;
+    font-weight: 500;
+}
+
+.active {
+    color: #0056b3;
+    border-bottom: 2px solid #0056b3;
+}
+
+.login-btn {
+    background: #0056b3;
+    color: white;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+/* Page Layout */
+.container {
+    padding: 40px 10%;
+}
+
+h1 {
+    font-size: 1.8rem;
+    margin-bottom: 40px;
+    color: #1a1a1a;
+}
+
+/* Custom Select Styling */
+.dropdown-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.custom-select {
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #c8d1db;
+    background-color: #f1f5f9;
+    font-size: 1rem;
+    color: #444;
+    cursor: pointer;
+    appearance: none; /* Removes default arrow to customize if needed */
+}
+
+/* Table Styling */
+.attendance-table {
+    margin-top: 40px;
+    border: 1px solid #c8d1db;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    padding: 15px;
+    background-color: #ffffff;
+    font-weight: bold;
+    color: #444;
+    border-bottom: 1px solid #c8d1db;
+    text-align: center;
+}
+
+.table-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    padding: 15px;
+    background-color: #f1f5f9;
+    text-align: center;
+    align-items: center;
+    color: #555;
+}
+
+.attendance-check {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+/* Buttons Container */
+.button-group {
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+}
+
+/* Primary Button (Dark Blue) */
+.btn-mark {
+    background-color: #004a99;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Secondary Button (Light Grey) */
+.btn-update {
+    background-color: #e9ecef;
+    color: #333;
+    padding: 12px 25px;
+    border: 1px solid #dcdcdc;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-mark:hover, .btn-update:hover {
+    opacity: 0.9;
+}
+
+/* Footer */
+.footer {
+    background-color: #4D7399;
+    padding: 50px 20px;
+    text-align: center;
+    color: #ffffff;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.social-icons a {
+    color: #ffffff;
+    font-size: 18px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    transform: scale(1.2);
+}
+
+.footer p {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .footer-links {
+        gap: 20px;
+    }
+}
+</style>
+</head>
+<body>
+     <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">EduLink</div>
+        <nav>
+            <ul>
+                <li><a href="techdash.html" >Dashboard</a></li>
+                <li><a href="atten.html" class="active">Attendance</a></li>
+                <li><a href="#">Marks</a></li>
+                <li><a href="#">Classes</a></li>
+                <li><a href="#">Report</a></li>
+                <li><a href="#">Profile</a></li>
+            </ul>
+        </nav>
+        <a href="login.html"><button class="login-btn">Login</button></a>
+    </header>
+<main class="container">
+        <h1>Attendance Management</h1>
+
+        <!-- Selection Dropdowns -->
+        <div class="dropdown-container">
+            <select class="custom-select">
+                <option selected disabled>Select Class</option>
+                <option>Class 10</option>
+                <option>Class 11</option>
+            </select>
+
+            <select class="custom-select">
+                <option selected disabled>Select Section</option>
+                <option>Section A</option>
+                <option>Section B</option>
+            </select>
+
+            <select class="custom-select">
+                <option selected disabled>Select Date</option>
+                <option>18-02-2026</option>
+            </select>
+        </div>
+
+        <!-- Attendance Table -->
+        <div class="attendance-table">
+            <div class="table-header">
+                <span>Student Name</span>
+                <span>Roll Number</span>
+                <span>Attendance</span>
+            </div>
+            <div class="table-row">
+                <span>Liam Carter</span>
+                <span>101</span>
+                <input type="checkbox" class="attendance-check">
+            </div>
+
+            <div class="table-row">
+                <span>Olivia Bennett</span>
+                <span>102</span>
+                <input type="checkbox" class="attendance-check">
+            </div>
+
+            <div class="table-row">
+                <span>Noah Foster</span>
+                <span>103</span>
+                <input type="checkbox" class="attendance-check">
+            </div>
+
+            <div class="table-row">
+                <span>Ava Harper</span>
+                <span>104</span>
+                <input type="checkbox" class="attendance-check">
+            </div>
+
+            <div class="table-row">
+                <span>Ethan Hayes</span>
+                <span>105</span>
+                <input type="checkbox" class="attendance-check">
+            </div>
+
+            <div class="table-row">
+                <span>Isabella Reed</span>
+                <span>106</span>
+                <input type="checkbox" class="attendance-check">
+            </div>
+
+            <div class="table-row">
+                <span>Mosan Coleman</span>
+                <span>107</span>
+                <input type="checkbox" class="attendance-check">
+            </div>
+
+            <div class="table-row">
+                <span>Sophia Jenkins</span>
+                <span>108</span>
+                <input type="checkbox" class="attendance-check">
+            </div>
+
+            <div class="table-row">
+                <span>Alexander Pierce</span>
+                <span>109</span>
+                <input type="checkbox" class="attendance-check">
+            </div>
+
+            <div class="table-row">
+                <span>Mia Sullivan</span>
+                <span>110</span>
+                <input type="checkbox" class="attendance-check">
+            </div>
+        </div><br><br><br>
+    
+ <!-- Action Buttons -->
+        <div class="button-group">
+            <button class="btn-mark">Mark Attendance</button>
+            <button class="btn-update">Update Attendance</button>
+        </div><br><br>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-links">
+            <a href="#">About Us</a>
+            <a href="#">Contact</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+        </div>
+
+        <div class="social-icons">
+          <i class="bi bi-twitter"></i>
+        <i class="bi bi-facebook"></i>
+           <i class="bi bi-instagram"></i>
+        </div>
+
+        <p class="copyright">
+            ©2024 EduLink. All rights reserved.
+        </p>
+
+    </div>
+</footer>
+</body>
+</html>
